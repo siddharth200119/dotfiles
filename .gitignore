@@ -1,0 +1,28 @@
+# Backups made by install.sh, and other backups
+*.bak
+*.bak.*
+
+# Editor leftovers
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+.directory
+
+# Never commit history or secrets
+.bash_history
+*.history
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Machine-specific settings
+*.local
+.claude/settings.local.json

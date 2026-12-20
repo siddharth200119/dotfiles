@@ -1,0 +1,50 @@
+# ~/.config/starship.toml (linked from ~/dotfiles/starship/starship.toml)
+# Colours are terminal palette names, so they follow the Ghostty theme.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$username$hostname$directory$git_branch$git_state$git_status\
+$nodejs$python$rust$golang$cmd_duration
+$character"""
+
+[character]
+success_symbol = '[❯](bold yellow)'
+error_symbol = '[❯](bold red)'
+
+[directory]
+style = 'bold blue'
+truncation_length = 4
+truncate_to_repo = false
+
+# Username and hostname only appear over SSH (or as root)
+[username]
+format = '[$user]($style)@'
+style_user = 'purple'
+
+[hostname]
+format = '[$hostname]($style) '
+style = 'purple'
+
+[git_branch]
+format = '[$symbol$branch]($style) '
+style = 'purple'
+
+[git_status]
+style = 'yellow'
+
+[nodejs]
+format = '[$symbol($version)]($style) '
+
+[python]
+format = '[$symbol($version)( \($virtualenv\))]($style) '
+
+[rust]
+format = '[$symbol($version)]($style) '
+
+[golang]
+format = '[$symbol($version)]($style) '
+
+[cmd_duration]
+min_time = 2000
+format = '[took $duration]($style) '
+style = 'bright-black'

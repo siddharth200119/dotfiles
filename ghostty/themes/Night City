@@ -1,0 +1,31 @@
+# Night City — custom cyberpunk theme
+# Cool off-white text on near-black blue; neon yellow is only an accent.
+# Goes in ~/.config/ghostty/themes/Night City
+
+background = #0b0d17
+foreground = #cdd6f4
+
+cursor-color = #fcee0a
+cursor-text = #0b0d17
+selection-background = #1d3b5c
+selection-foreground = #ffffff
+
+# normal colours
+palette = 0=#1a1d2e
+palette = 1=#ff3b6b
+palette = 2=#2ee6a6
+palette = 3=#f5e14a
+palette = 4=#3db8ff
+palette = 5=#c77dff
+palette = 6=#22e0f0
+palette = 7=#b4bcd8
+
+# bright colours
+palette = 8=#6b7394
+palette = 9=#ff6f91
+palette = 10=#6df5c4
+palette = 11=#fff27a
+palette = 12=#7acfff
+palette = 13=#dba6ff
+palette = 14=#7af0fa
+palette = 15=#ffffff

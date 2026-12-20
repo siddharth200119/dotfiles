@@ -1,0 +1,76 @@
+#
+# ~/.bashrc (linked from ~/dotfiles/bash/bashrc)
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+# --- History ---------------------------------------------------------------
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTCONTROL=ignoreboth:erasedups   # skip repeats, and commands starting with a space
+HISTTIMEFORMAT='%F %T  '
+shopt -s histappend                # add to the history file, don't overwrite it
+shopt -s cmdhist                   # keep multi-line commands as one entry
+
+# --- Shell behaviour -------------------------------------------------------
+shopt -s autocd                    # type a folder name to cd into it
+shopt -s checkwinsize
+shopt -s globstar                  # ** matches through subfolders
+
+export EDITOR=nvim
+export VISUAL=nvim
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+# Make a folder and go into it
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+
+# Coloured man pages
+export MANROFFOPT='-c'
+if have bat; then
+  export BAT_THEME=ansi            # use the terminal theme's colours
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+else
+  export LESS_TERMCAP_md=$'\e[1;34m' LESS_TERMCAP_me=$'\e[0m'
+  export LESS_TERMCAP_us=$'\e[4;36m' LESS_TERMCAP_ue=$'\e[0m'
+  export LESS_TERMCAP_so=$'\e[30;43m' LESS_TERMCAP_se=$'\e[0m'
+fi
+
+# --- Completion ------------------------------------------------------------
+if [[ -z ${BASH_COMPLETION_VERSINFO:-} && -r /usr/share/bash-completion/bash_completion ]]; then
+  source /usr/share/bash-completion/bash_completion
+fi
+
+# --- fzf: Ctrl+R history, Ctrl+T files, Alt+C folders ----------------------
+if have fzf; then
+  export FZF_DEFAULT_OPTS='--height=40% --layout=reverse --info=inline-right --color=16,pointer:yellow,prompt:cyan,hl:cyan,hl+:cyan'
+  # Show the full command underneath, for ones too long to fit on a line
+  export FZF_CTRL_R_OPTS="--preview 'echo {2..}' --preview-window=down:3:wrap"
+  if have fd; then
+    export FZF_CTRL_T_COMMAND='fd --hidden --exclude .git'
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+  eval "$(fzf --bash)"
+fi
+
+# --- Version managers ------------------------------------------------------
+[[ -r /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh
+[[ -x ~/.local/bin/mise ]] && eval "$(~/.local/bin/mise activate bash)"
+
+# --- Prompt ----------------------------------------------------------------
+if have starship; then
+  eval "$(starship init bash)"
+else
+  PS1='\[\e[34m\]\w\[\e[0m\] \[\e[33m\]❯\[\e[0m\] '
+fi
+
+# z <part of a folder name> jumps to it
+have zoxide && eval "$(zoxide init bash)"
+
+# Save each command straight away. Last, so it doesn't hide the exit status
+# from the prompt.
+PROMPT_COMMAND+=('history -a')
