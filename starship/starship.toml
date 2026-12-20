@@ -4,7 +4,7 @@
 
 format = """
 $username$hostname$directory$git_branch$git_state$git_status\
-$nodejs$python$rust$golang$cmd_duration
+$nodejs$python$rust$golang$cmd_duration\
 $character"""
 
 [character]
